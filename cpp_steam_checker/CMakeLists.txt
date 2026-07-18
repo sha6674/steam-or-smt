@@ -13,8 +13,6 @@ find_package(Qt6 REQUIRED COMPONENTS
     Network
     Concurrent
     Charts
-    Quick
-    QuickWidgets
     Svg
 )
 
@@ -37,7 +35,6 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 set(SOURCES
     src/main.cpp
     src/SteamAuth.cpp
-    src/SteamChecker.cpp
     src/ProxyManager.cpp
     src/ComboParser.cpp
     src/ConfigManager.cpp
@@ -47,13 +44,10 @@ set(SOURCES
     src/GameLibraryWidget.cpp
     src/AccountDetailWidget.cpp
     src/ChartsWidget.cpp
-    src/SettingsDialog.cpp
-    src/StyleSheet.cpp
 )
 
 set(HEADERS
     include/SteamAuth.h
-    include/SteamChecker.h
     include/ProxyManager.h
     include/ComboParser.h
     include/ConfigManager.h
@@ -63,16 +57,12 @@ set(HEADERS
     include/GameLibraryWidget.h
     include/AccountDetailWidget.h
     include/ChartsWidget.h
-    include/SettingsDialog.h
     include/StyleSheet.h
     include/DataModels.h
 )
 
-# Resources
-set(RESOURCES resources/resources.qrc)
-
 # Create executable
-add_executable(SteamChecker ${SOURCES} ${HEADERS} ${RESOURCES})
+add_executable(SteamChecker ${SOURCES} ${HEADERS})
 
 target_link_libraries(SteamChecker PRIVATE
     Qt6::Core
@@ -81,18 +71,12 @@ target_link_libraries(SteamChecker PRIVATE
     Qt6::Network
     Qt6::Concurrent
     Qt6::Charts
-    Qt6::Quick
-    Qt6::QuickWidgets
     Qt6::Svg
 )
 
 # OpenSSL for HTTPS
 find_package(OpenSSL REQUIRED)
 target_link_libraries(SteamChecker PRIVATE OpenSSL::SSL OpenSSL::Crypto)
-
-# RSA implementation - using Botan or custom
-# We'll implement RSA ourselves to avoid extra dependencies
-# (or find_package(Botan) if available)
 
 # Install
 install(TARGETS SteamChecker DESTINATION bin)

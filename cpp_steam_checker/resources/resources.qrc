@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/icons">
+        <!-- Icons would go here if we had them -->
+        <!-- <file>check.svg</file> -->
+        <!-- <file>chevron-down.svg</file> -->
+        <!-- <file>close.svg</file> -->
+        <!-- <file>undock.svg</file> -->
+    </qresource>
+</RCC>
